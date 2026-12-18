@@ -1,0 +1,256 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1020">
+    <title>PrivateMail | Personal Email Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">P</div>
+                <div>
+                    <h2>PrivateMail</h2>
+                    <span>PERSONAL WORKSPACE</span>
+                </div>
+            </div>
+
+            <nav class="navigation">
+                <p class="nav-heading">WORKSPACE</p>
+                <a href="#" class="nav-link active">
+                    <span>▦</span> Dashboard
+                </a>
+                <a href="#aliases" class="nav-link">
+                    <span>✉</span> My Aliases
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="connection-indicator">
+                    <span class="status-dot"></span>
+                    <div>
+                        <strong>Local System</strong>
+                        <small>Private workspace</small>
+                    </div>
+                </div>
+                <p class="sidebar-footer">PrivateMail © 2026</p>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <p class="breadcrumb">WORKSPACE / DASHBOARD</p>
+                    <h1>Dashboard</h1>
+                </div>
+
+                <div class="topbar-right">
+                    <span class="system-status">
+                        <span class="status-dot"></span>
+                        System ready
+                    </span>
+                    <div class="profile-icon">PM</div>
+                </div>
+            </header>
+
+            <section class="welcome-section">
+                <div>
+                    <p class="eyebrow">YOUR PRIVATE EMAIL SPACE</p>
+                    <h2>Manage your digital identity.</h2>
+                    <p class="welcome-description">
+                        Create and manage unique email aliases for the websites
+                        you use. Keep your personal email private.
+                    </p>
+                </div>
+                <div class="welcome-decoration">✉</div>
+            </section>
+
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total aliases</span>
+                        <span class="stat-icon">✉</span>
+                    </div>
+                    <h2 id="totalAliases">0</h2>
+                    <p>Saved in your workspace</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Active aliases</span>
+                        <span class="stat-icon green">✓</span>
+                    </div>
+                    <h2 id="activeAliases">0</h2>
+                    <p>Currently marked active</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Inactive aliases</span>
+                        <span class="stat-icon orange">○</span>
+                    </div>
+                    <h2 id="inactiveAliases">0</h2>
+                    <p>Currently marked inactive</p>
+                </div>
+
+            </section>
+
+            <section class="content-grid">
+
+                <div class="panel create-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">NEW ALIAS</p>
+                            <h2>Create an alias</h2>
+                        </div>
+                        <span class="heading-icon">＋</span>
+                    </div>
+
+                    <p class="panel-description">
+                        Generate a unique email address for a website.
+                    </p>
+
+                    <form id="aliasForm">
+
+                        <label for="websiteName">Website name</label>
+                        <input
+                            type="text"
+                            id="websiteName"
+                            placeholder="e.g. GitHub"
+                            maxlength="100"
+                            required
+                        >
+
+                        <label for="websiteUrl">Website URL <span>(optional)</span></label>
+                        <input
+                            type="url"
+                            id="websiteUrl"
+                            placeholder="https://example.com"
+                            maxlength="500"
+                        >
+
+                        <button type="submit" id="createButton" class="primary-button">
+                            <span>＋</span> Create email alias
+                        </button>
+
+                    </form>
+
+                    <div id="formMessage" class="message hidden"></div>
+
+                    <div class="privacy-note">
+                        <span>🔒</span>
+                        Your personal email address is not shared with websites.
+                    </div>
+                </div>
+
+                <div class="panel information-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">HOW IT WORKS</p>
+                            <h2>Your privacy flow</h2>
+                        </div>
+                        <span class="heading-icon">⌁</span>
+                    </div>
+
+                    <div class="flow-list">
+                        <div class="flow-item">
+                            <div class="flow-number">01</div>
+                            <div>
+                                <h3>Create an alias</h3>
+                                <p>Generate a unique email address for a website.</p>
+                            </div>
+                        </div>
+
+                        <div class="flow-line"></div>
+
+                        <div class="flow-item">
+                            <div class="flow-number">02</div>
+                            <div>
+                                <h3>Use your alias</h3>
+                                <p>Enter the alias when registering on websites.</p>
+                            </div>
+                        </div>
+
+                        <div class="flow-line"></div>
+
+                        <div class="flow-item">
+                            <div class="flow-number">03</div>
+                            <div>
+                                <h3>Receive forwarded emails</h3>
+                                <p>addy.io forwards supported messages to your recipient inbox.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="provider-note">
+                        <span class="provider-dot"></span>
+                        Powered by your addy.io connection
+                    </div>
+                </div>
+
+            </section>
+
+            <section class="panel aliases-panel" id="aliases">
+
+                <div class="aliases-header">
+                    <div>
+                        <p class="eyebrow">YOUR COLLECTION</p>
+                        <h2>Saved email aliases</h2>
+                        <p class="panel-description">
+                            All aliases stored in your PrivateMail database.
+                        </p>
+                    </div>
+
+                    <button id="refreshButton" class="secondary-button">
+                        ↻ Refresh
+                    </button>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>WEBSITE</th>
+                                <th>EMAIL ALIAS</th>
+                                <th>CREATED</th>
+                                <th>STATUS</th>
+                                <th>ACTION</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="aliasTableBody">
+                            <tr>
+                                <td colspan="5" class="empty-state">
+                                    Loading aliases...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="table-footer">
+                    <span id="aliasCount">0 aliases</span>
+                    <span>Stored locally in PostgreSQL</span>
+                </div>
+
+            </section>
+
+            <footer class="main-footer">
+                <span>PrivateMail · Personal email privacy manager</span>
+                <span>Local backend · PostgreSQL · addy.io</span>
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
